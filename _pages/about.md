@@ -111,14 +111,18 @@ redirect_from:
     {% for project in featured_projects limit: 3 %}
       <a class="work-card" href="{{ base_path }}{{ project.url }}" data-reveal>
         {% if project.header.teaser %}
+          {% assign teaser = project.header.teaser %}
+          {% unless teaser contains "://" %}
+            {% assign teaser = teaser | prepend: "/images/" | relative_url %}
+          {% endunless %}
           <div class="work-card__image">
-            <img src="{{ base_path }}/images/{{ project.header.teaser }}" alt="" loading="lazy">
+            <img src="{{ teaser }}" alt="" loading="lazy">
           </div>
         {% endif %}
         <div>
           <span class="work-card__index">0{{ forloop.index }}</span>
           <h3>{{ project.title }}</h3>
-          <p>{{ project.excerpt | markdownify | strip_html | truncatewords: 20 }}</p>
+          <p>{% if project.course_project %}<strong>{{ project.course_project }}</strong><br>{% endif %}{{ project.excerpt | markdownify | strip_html | truncatewords: 20 }}</p>
           {% if project.steam_id %}
             {% include workshop-stats.html workshop_id=project.steam_id compact=true %}
           {% endif %}

@@ -21,7 +21,8 @@
     {% endif %}
   </div>
   <div class="portfolio-card__body">
-    {% if post.language %}<p class="portfolio-card__language">{{ post.language }}</p>{% endif %}
+    {% assign project_label = post.course_project | default: post.language %}
+    {% if project_label %}<p class="portfolio-card__language">{{ project_label }}</p>{% endif %}
     <h2>{{ post.title }}</h2>
     <p>{{ post.excerpt | markdownify | strip_html | truncatewords: 20 }}</p>
     {% if post.steam_id %}
