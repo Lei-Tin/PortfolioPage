@@ -54,6 +54,23 @@ redirect_from:
   </ol>
 </section>
 
+{% assign latest_post = site.posts | first %}
+{% if latest_post %}
+<section class="home-section" aria-labelledby="writing-title">
+  <div class="section-heading section-heading--row" data-reveal>
+    <h2 id="writing-title">Latest writing</h2>
+    <a class="text-link" href="{{ '/blog/' | relative_url }}">View all posts <span aria-hidden="true">→</span></a>
+  </div>
+  <article class="blog-entry" data-reveal>
+    <div class="blog-entry__meta">
+      <time datetime="{{ latest_post.date | date_to_xmlschema }}">{{ latest_post.date | date: "%b %d, %Y" }}</time>
+    </div>
+    <h3 class="blog-entry__title"><a href="{{ latest_post.url | relative_url }}">{{ latest_post.title | escape }}</a></h3>
+    <p class="blog-entry__excerpt">{{ latest_post.excerpt | markdownify | strip_html | normalize_whitespace | truncate: 220 | escape }}</p>
+  </article>
+</section>
+{% endif %}
+
 <section class="home-section home-section--focus" aria-labelledby="focus-title">
   <div class="section-motif motif--dots" aria-hidden="true"><span></span><span></span><span></span></div>
   <div class="section-heading" data-reveal>
