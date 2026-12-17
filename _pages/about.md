@@ -5,6 +5,10 @@ title: "Home"
 og_title: "Shou-Yi Hung"
 description: "AI researcher and software engineer building useful language and AI systems."
 author_profile: false
+featured_projects:
+  - new-regret-pedestals
+  - stat-the-relics
+  - newspaper-reading-order
 redirect_from:
   - /about/
   - /about.html
@@ -57,16 +61,20 @@ redirect_from:
 {% assign latest_post = site.posts | first %}
 {% if latest_post %}
 <section class="home-section" aria-labelledby="writing-title">
+  <div class="section-motif motif--spark" aria-hidden="true">✦</div>
   <div class="section-heading section-heading--row" data-reveal>
-    <h2 id="writing-title">Latest writing</h2>
+    <div>
+      <p class="section-kicker">Blog</p>
+      <h2 id="writing-title">Latest writing</h2>
+    </div>
     <a class="text-link" href="{{ '/blog/' | relative_url }}">View all posts <span aria-hidden="true">→</span></a>
   </div>
   <article class="blog-entry" data-reveal>
-    <div class="blog-entry__meta">
-      <time datetime="{{ latest_post.date | date_to_xmlschema }}">{{ latest_post.date | date: "%b %d, %Y" }}</time>
+    <time datetime="{{ latest_post.date | date_to_xmlschema }}">{{ latest_post.date | date: "%b %d, %Y" }}</time>
+    <div>
+      <h3 class="blog-entry__title"><a href="{{ latest_post.url | relative_url }}">{{ latest_post.title | escape }}</a></h3>
+      <p class="blog-entry__excerpt">{{ latest_post.excerpt | markdownify | strip_html | normalize_whitespace | truncate: 220 | escape }}</p>
     </div>
-    <h3 class="blog-entry__title"><a href="{{ latest_post.url | relative_url }}">{{ latest_post.title | escape }}</a></h3>
-    <p class="blog-entry__excerpt">{{ latest_post.excerpt | markdownify | strip_html | normalize_whitespace | truncate: 220 | escape }}</p>
   </article>
 </section>
 {% endif %}
@@ -124,8 +132,9 @@ redirect_from:
     <a class="text-link" href="{{ base_path }}/portfolio/">View all projects <span aria-hidden="true">→</span></a>
   </div>
   <div class="work-grid">
-    {% assign featured_projects = site.portfolio | reverse %}
-    {% for project in featured_projects limit: 3 %}
+    {% for project_slug in page.featured_projects %}
+      {% assign project = site.portfolio | where: "slug", project_slug | first %}
+      {% unless project %}{% continue %}{% endunless %}
       <a class="work-card" href="{{ base_path }}{{ project.url }}" data-reveal>
         {% if project.header.teaser %}
           {% assign teaser = project.header.teaser %}

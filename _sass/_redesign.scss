@@ -1013,11 +1013,14 @@ img { border: 0; }
 .news-list {
   margin: 0;
   padding: 0;
-  border-top: 1px solid var(--line);
   list-style: none;
 }
 
-.news-list li {
+.news-list,
+.home-section .blog-entry { border-top: 1px solid var(--line); }
+
+.news-list li,
+.home-section .blog-entry {
   display: grid;
   grid-template-columns: 7rem minmax(0, 1fr);
   gap: 1.5rem;
@@ -1027,7 +1030,8 @@ img { border: 0; }
   border-bottom: 1px solid var(--line);
 }
 
-.news-list time {
+.news-list time,
+.home-section .blog-entry time {
   color: var(--accent);
   font-family: "SFMono-Regular", Consolas, monospace;
   font-size: 0.7rem;
@@ -1040,6 +1044,7 @@ img { border: 0; }
 .news-list a { margin-left: 0.25rem; color: var(--text-strong); font-size: 0.76rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
 .news-list a span { color: var(--accent); }
 .news-list a:hover { color: var(--accent); }
+.home-section .blog-entry__excerpt { margin-bottom: 0; }
 
 .home-section--focus .focus-grid { gap: 1rem; }
 
@@ -1088,6 +1093,7 @@ img { border: 0; }
 .selected-work .work-card:nth-child(2),
 .selected-work .work-card:nth-child(3) {
   min-height: 235px;
+  justify-content: flex-start;
   padding: 0;
   overflow: hidden;
   background: var(--surface-raised);
@@ -1110,6 +1116,7 @@ img { border: 0; }
 .selected-work .work-card h3 { font-size: 1.05rem; }
 .selected-work .work-card > div:not(.work-card__image) > p { font-size: 0.78rem; line-height: 1.55; }
 .selected-work .work-card__arrow { top: 10.35rem; }
+.selected-work .project-stats { margin: 0.65rem 0 0; }
 
 .section-motif { position: absolute; top: clamp(4.5rem, 7vw, 6.5rem); right: 0.5rem; }
 .motif--dots { display: flex; align-items: center; gap: 0.4rem; }
@@ -1141,7 +1148,8 @@ img { border: 0; }
   .section-motif { right: 0; }
   .home-section { padding: 4.5rem 0; }
   .site-brand__dot { display: none; }
-  .news-list li { grid-template-columns: 1fr; gap: 0.35rem; }
+  .news-list li,
+  .home-section .blog-entry { grid-template-columns: 1fr; gap: 0.35rem; }
   .hero__socials { min-width: 0; }
   .hero__others { position: relative; }
   .hero__others-menu {
